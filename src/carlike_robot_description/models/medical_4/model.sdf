@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="medical_4">
+    <static>true</static>
+    
+    <link name="person_body">
+      <pose>0 0 0.375 0 0 0</pose>
+      <gravity>true</gravity>
+      
+      <inertial>
+        <mass>0.211</mass>
+        <inertia>
+          <ixx>0.022</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>0.037</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.016</izz>
+        </inertia>
+      </inertial>
+      
+      <collision name="person_collision">
+        <geometry>
+          <box>
+            <size>0.5625 0.375 0.75</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+          <bounce>
+            <restitution_coefficient>0.0</restitution_coefficient>
+          </bounce>
+        </surface>
+      </collision>
+      
+      <!-- 浅灰色背景板 -->
+      <visual name="side_back">
+        <pose>0 -0.1775 0 0 0 0</pose>
+        <geometry>
+          <box><size>0.5625 0.02 0.75</size></box>
+        </geometry>
+        <material><script><name>Gazebo/LightGrey</name></script></material>
+      </visual>
+      
+      <visual name="side_left">
+        <pose>-0.27125 0 0 0 0 0</pose>
+        <geometry>
+          <box><size>0.02 0.375 0.75</size></box>
+        </geometry>
+        <material><script><name>Gazebo/LightGrey</name></script></material>
+      </visual>
+      
+      <visual name="side_right">
+        <pose>0.27125 0 0 0 0 0</pose>
+        <geometry>
+          <box><size>0.02 0.375 0.75</size></box>
+        </geometry>
+        <material><script><name>Gazebo/LightGrey</name></script></material>
+      </visual>
+      
+      <visual name="bottom_face">
+        <pose>0 0 -0.365 0 0 0</pose>
+        <geometry>
+          <box><size>0.5625 0.375 0.02</size></box>
+        </geometry>
+        <material><script><name>Gazebo/LightGrey</name></script></material>
+      </visual>
+      
+      <visual name="top_face">
+        <pose>0 0 0.365 0 0 0</pose>
+        <geometry>
+          <box><size>0.5625 0.375 0.02</size></box>
+        </geometry>
+        <material><script><name>Gazebo/LightGrey</name></script></material>
+      </visual>
+      
+      <!-- 正面人物照片（完美3:4比例） -->
+      <visual name="photo_front">
+        <pose>0 0.1885 0 0 0 0</pose>
+        <geometry>
+          <box><size>0.5625 0.002 0.75</size></box>
+        </geometry>
+        <material>
+         <script>
+           <uri>model://medical_4/materials/scripts</uri>
+           <uri>model://medical_4/materials/textures</uri>
+           <name>medical_4/Photo</name>
+         </script>
+       </material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>

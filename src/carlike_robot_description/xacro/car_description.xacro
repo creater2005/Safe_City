@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<robot name="carlike_robot" xmlns:xacro="http://wiki.ros.org/xacro">
+    <!-- 机器人底盘 -->
+    <xacro:include filename="$(find carlike_robot_description)/xacro/car_base.xacro" />
+
+    <!-- 引入摄像头宏定义（仅需引入一次，无论多少个摄像头） -->
+    <xacro:include filename="$(find carlike_robot_description)/xacro/sensors/camera.xacro" />
+
+    <!-- 雷达传感器 -->
+    <xacro:include filename="$(find carlike_robot_description)/xacro/sensors/VLP-16.xacro" />
+
+    <xacro:include filename="$(find carlike_robot_description)/xacro/sensors/pole.xacro" />
+
+    <!-- ====================== 多摄像头实例配置 ====================== -->
+    <!-- 1.主摄像头（座舱顶部，向前仰视） -->
+    <!-- 安装位置：车头向前35cm，高度30cm -->
+    <!-- <xacro:rgbd_camera
+        prefix="Cockpit"
+        parent_link="base_link"
+        x="0.35" y="0.0" z="0.30"  
+        roll="0.0" pitch="${-pi/16}" yaw="0.0"
+        horizontal_fov="${120*pi/180}" 
+    /> -->
+
+    <!-- 2. 前向摄像头（车头顶部，向前0°） -->
+    <!-- 车前向前75cm -->
+    <!-- 绕Z轴旋转0°，向前拍摄 -->
+    <!-- <xacro:rgbd_camera
+        prefix="front"
+        parent_link="base_link"
+        x="0.78" y="0.0" z="0.13"  
+        roll="0.0" pitch="0.0" yaw="0.0"
+        horizontal_fov="${120*pi/180}"  
+    /> -->
+
+    <!-- 3. 后向倒车摄像头（车尾顶部，向后180°） -->
+    <!-- 车尾向后75cm -->
+    <!-- 绕Z轴旋转180°，向后拍摄 -->
+    <!-- <xacro:rgbd_camera
+        prefix="rear"
+        parent_link="base_link"
+        x="-0.74" y="0.0" z="0.13"  
+        roll="0.0" pitch="0.0" yaw="${pi}"
+        horizontal_fov="${120*pi/180}"   
+    /> -->
+
+    <!-- 4. 左向侧视摄像头（车身左侧，向左90°） -->
+    <!-- 车身左侧40cm -->
+    <!-- 绕Z轴旋转90°，向左拍摄 -->
+    <xacro:rgbd_camera
+        prefix="left"
+        parent_link="base_link"
+        x="0.0" y="0.39" z="0.13" 
+        roll="0.0" pitch="0.0" yaw="${pi/2}"
+        horizontal_fov="${100*pi/180}"
+        image_width="3840"
+        image_height="2160"   
+    />
+
+    <!-- 5. 右向侧视摄像头（车身右侧，向右-90°） -->
+    <!-- 车身右侧40cm -->
+    <!-- 绕Z轴旋转-90°，向右拍摄 -->
+    <xacro:rgbd_camera
+        prefix="right"
+        parent_link="base_link"
+        x="0.30" y="-1.20" z="0.13"  
+        roll="0.0" pitch="${pi/6}" yaw="0.0"
+        horizontal_fov="${90*pi/180}"     
+    />
+
+    <!-- 摄像头连杆 -->
+    <xacro:standalone_pole 
+        name="support_pole" 
+        radius="0.02" 
+        length="0.8"
+        parent="base_link"
+        xyz="0.30 -1.20 0.13" 
+        rpy="0 1.57 1.57"
+        color="0.1 0.1 0.1 1"
+    />
+
+</robot>

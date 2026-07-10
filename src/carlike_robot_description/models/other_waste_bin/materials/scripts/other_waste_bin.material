@@ -1,0 +1,22 @@
+material other_waste_bin/Sign
+{
+    technique
+    {
+        pass
+        {
+            ambient 1.0 1.0 1.0 1.0
+            diffuse 1.0 1.0 1.0 1.0
+            specular 0.0 0.0 0.0 1.0
+            lighting false
+            cull none
+            
+            texture_unit
+            {
+                texture other_waste_bin.jpg
+                scale 1.0 1.0
+                filtering trilinear
+                max_anisotropy 16
+            }
+        }
+    }
+}

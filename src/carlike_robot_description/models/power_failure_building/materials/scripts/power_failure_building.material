@@ -1,0 +1,22 @@
+material power_failure_building/Sign
+{
+    technique
+    {
+        pass
+        {
+            ambient 1.0 1.0 1.0 1.0
+            diffuse 1.0 1.0 1.0 1.0
+            specular 0.0 0.0 0.0 1.0
+            lighting false
+            cull none
+            
+            texture_unit
+            {
+                texture power_failure_building.jpg
+                scale 1.0 1.0
+                filtering trilinear
+                max_anisotropy 16
+            }
+        }
+    }
+}

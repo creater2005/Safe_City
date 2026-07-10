@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="map">
+    <!-- 设置为动态模型，允许移动和旋转 -->
+    <static>false</static>
+    
+    <link name="track_plane">
+      <pose>0 0 0.025 0 0 0</pose>
+      
+      <!-- 关闭重力影响，模型会悬浮在设置的高度 -->
+      <gravity>false</gravity>
+      
+      <!-- 12m×12m×0.05m 长方体的惯性张量（质量保持10kg不变） -->
+      <inertial>
+        <mass>10.0</mass>
+        <inertia>
+          <ixx>120.0021</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>120.0021</iyy>
+          <iyz>0.0</iyz>
+          <izz>240.0</izz>
+        </inertia>
+      </inertial>
+      
+      <!-- 无碰撞体，彻底移除物理碰撞 -->
+      
+      <!-- 上表面：贴赛道图片，极薄Box，关闭光照 -->
+      <visual name="top_face">
+        <pose>0 0 0.0001 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>12 12 0.0002</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://map/materials/scripts</uri>
+            <uri>model://map/materials/textures</uri>
+            <name>Track/Top</name>
+          </script>
+          <!-- 关闭光照，直接显示纹理颜色 -->
+          <lighting>false</lighting>
+        </material>
+      </visual>
+
+      <!-- 四个侧面：灰色（位置和尺寸已同步更新） -->
+      <visual name="side_front">
+        <pose>0 6 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>12 0.05 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Grey</name>
+          </script>
+        </material>
+      </visual>
+      
+      <visual name="side_back">
+        <pose>0 -6 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>12 0.05 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Grey</name>
+          </script>
+        </material>
+      </visual>
+      
+      <visual name="side_left">
+        <pose>-6 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.05 12 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Grey</name>
+          </script>
+        </material>
+      </visual>
+      
+      <visual name="side_right">
+        <pose>6 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.05 12 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Grey</name>
+          </script>
+        </material>
+      </visual>
+      
+      <!-- 底面：灰色 -->
+      <visual name="bottom_face">
+        <pose>0 0 -0.025 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>12 12 0.0002</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/Grey</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
+

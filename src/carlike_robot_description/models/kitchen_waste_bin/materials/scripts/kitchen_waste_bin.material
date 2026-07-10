@@ -1,0 +1,22 @@
+material KitchenWasteBin/Sign
+{
+    technique
+    {
+        pass
+        {
+            ambient 1.0 1.0 1.0 1.0
+            diffuse 1.0 1.0 1.0 1.0
+            specular 0.0 0.0 0.0 1.0
+            lighting false  
+            cull none      
+            
+            texture_unit
+            {
+                texture kitchen.png  
+                filtering trilinear 
+                max_anisotropy 16    
+            }
+        }
+    }
+}
+
